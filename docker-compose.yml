@@ -1,0 +1,60 @@
+services:
+  # 1. Layanan Database (MySQL)
+  db:
+    image: mysql:8.0
+    container_name: kajianmu_db # GANTI: Nama unik untuk proyek ini
+    restart: always
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: pass # Samakan dengan wp-config
+      MYSQL_DATABASE: db_kajianmu # GANTI: Nama DB baru
+    networks:
+      - kajianmu-net # GANTI: Nama network baru
+
+  # 2. Layanan WordPress
+  wordpress:
+    image: wordpress:latest
+    container_name: kajianmu_wp # GANTI: Nama unik untuk proyek ini
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8080:80" # Akses di localhost:8080
+    environment:
+      # Kita akan atur ini di wp-config.php saja agar lebih aman
+      # Tapi jika Anda tidak mau edit wp-config.php, HAPUS tanda # di bawah
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: pass
+      WORDPRESS_DB_NAME: db_kajianmu
+    volumes:
+      # PENTING: Arahkan ke folder 'wordpress' Anda
+      - ./wordpress:/var/www/html
+      # Hapus tanda # di bawah jika Anda punya file uploads.ini
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    networks:
+      - kajianmu-net # GANTI: Nama network baru
+
+  # 3. Layanan phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: kajianmu_pma # GANTI: Nama unik untuk proyek ini
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8081:80" # Akses di localhost:8081
+    environment:
+      PMA_HOST: db # Arahkan ke nama service 'db'
+      MYSQL_ROOT_PASSWORD: pass # Password root dari service 'db'
+    networks:
+      - kajianmu-net # GANTI: Nama network baru
+
+# Volume untuk data DB
+volumes:
+  db_data:
+
+# Network kustom untuk proyek ini
+networks:
+  kajianmu-net:

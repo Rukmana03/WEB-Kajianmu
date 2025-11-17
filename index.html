@@ -1,0 +1,30 @@
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CDN Example</title>
+
+    <!-- ✅ Gunakan CDN resmi Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Tambahkan konfigurasi setelahnya -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              orange_bold: "#FF6004",
+              "orange-light": "#F2E6D9"
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <h1 class="text-3xl font-bold underline text-orange_bold text-[35px]">Hello world!</h1>
+    <h1 class="text-3xl font-bold underline text-orange_bold">Hello world!</h1>
+    <h1 class="text-3xl font-bold underline text-orange_bold">Hello world!</h1>
+    <h1 class="text-3xl font-bold underline text-orange-light">Hello world!</h1>
+    <h1 class="text-3xl font-bold underline text-orange-light">Hello world!</h1>
+  </body>
+</html>
